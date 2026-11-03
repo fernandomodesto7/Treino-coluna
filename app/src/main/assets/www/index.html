@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#28344a">
+<title>Meu treino para a coluna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f6f4ef;--card:#fff;--ink:#28344a;--muted:#6b7385;--acc:#d65c30;--line:#e4dfd5;--soft:#fbeee8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--ink);color:#fff;padding:28px 20px 0}
+  header h1{margin:0 auto;max-width:1100px;font-size:clamp(24px,4vw,36px);font-weight:800}
+  header p{margin:6px auto 0;max-width:1100px;color:#c9d0dc}
+  nav{max-width:1100px;margin:18px auto 0;display:flex;gap:6px;overflow-x:auto}
+  nav a{color:#c9d0dc;text-decoration:none;padding:10px 16px;border-radius:10px 10px 0 0;font-weight:600;white-space:nowrap}
+  nav a.on{background:var(--bg);color:var(--ink)}
+  main{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+  body{padding-top:env(safe-area-inset-top)}
+  section{display:none} section.on{display:block}
+  h2{font-size:24px;margin:8px 0 6px} h3{font-size:19px;margin:30px 0 10px}
+  .lead{color:var(--muted);max-width:760px}
+  .alert{background:var(--soft);border-left:5px solid var(--acc);padding:14px 18px;border-radius:8px;margin:16px 0}
+  .alert b{color:var(--acc)}
+  ul.rules li{margin:6px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .card img{width:100%;display:block;background:#faf8f4;border-bottom:1px solid var(--line)}
+  .card .body{padding:14px 16px}
+  .card h4{margin:0 0 4px;font-size:16px}
+  .card .dose{display:inline-block;background:var(--soft);color:var(--acc);font-weight:600;font-size:13px;padding:2px 9px;border-radius:20px;margin-bottom:6px}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  .vid{display:inline-block;margin:10px 8px 0 0;font-size:13px;font-weight:600;color:var(--acc);text-decoration:none;border:1px solid var(--acc);border-radius:20px;padding:4px 11px}
+  .vid:hover{background:var(--acc);color:#fff}
+  .noimg{padding:14px 16px;border-style:dashed}
+  .tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+  table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#efece5;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  tr:last-child td{border-bottom:0}
+  td.load{font-weight:600;white-space:nowrap}
+  td.load small{display:block;font-weight:400;color:var(--muted)}
+  .tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:middle}
+  .heavy{background:#28344a;color:#fff} .mod{background:#e8e3d8;color:#28344a}
+  .note{font-size:14px;color:var(--muted);margin:10px 2px}
+  .keys{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  .key{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;flex:1 1 220px}
+  .key b{display:block;font-size:15px}
+  .week td:first-child{font-weight:600}
+  .week small{display:block;color:var(--muted);font-size:13px}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:20px}
+
+  /* app mode */
+  .card.done{outline:3px solid #3f9d6a}
+  .card .chk{margin-top:10px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#3f9d6a;cursor:pointer;border:1px solid #3f9d6a;border-radius:20px;padding:4px 11px;background:#fff}
+  .card.done .chk{background:#3f9d6a;color:#fff}
+  .progress{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:14px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .bar{flex:1 1 160px;height:10px;background:#e8e3d8;border-radius:10px;overflow:hidden}
+  .bar i{display:block;height:100%;background:#3f9d6a;width:0;transition:width .3s}
+  .progress button{border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}
+  #timer{position:fixed;right:16px;bottom:16px;z-index:20;border:0;border-radius:40px;background:var(--acc);color:#fff;font:700 16px Inter,sans-serif;padding:14px 20px;box-shadow:0 6px 18px rgba(0,0,0,.2);cursor:pointer;display:none}
+  #timer.run{background:var(--ink)}
+  #timer.show{display:block}
+  td.sets{white-space:nowrap}
+  .setbox{display:inline-block;width:22px;height:22px;border:2px solid var(--muted);border-radius:6px;margin:4px 4px 0 0;cursor:pointer;vertical-align:middle}
+  .setbox.on{background:#3f9d6a;border-color:#3f9d6a}
+  @media (max-width:700px){
+    header{padding:18px 16px 0}
+    nav{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:15;background:var(--ink);justify-content:space-around;gap:0;padding:4px 2px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.15)}
+    nav a{border-radius:10px;padding:8px 8px;font-size:12px}
+    main{padding-bottom:110px}
+    #timer{bottom:78px}
+    footer{padding-bottom:90px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Meu treino para a coluna</h1>
+  <p>Hérnia cervical e lombar · mobilidade em casa + academia em 30 min</p>
+  <nav id="nav">
+    <a href="#regras">ℹ️ Regras</a>
+    <a href="#casa">🏠 Casa</a>
+    <a href="#treino-a">💪 A</a>
+    <a href="#treino-b">🔙 B</a>
+    <a href="#treino-c">🦵 C</a>
+    <a href="#semana">📅 Semana</a>
+  </nav>
+</header>
+<main>
+
+<section id="regras">
+  <h2>Regras antes de começar</h2>
+  <div class="alert"><b>Braço esquerdo mais fraco na rosca:</b> precisa de avaliação de um ortopedista de coluna ou neurologista. Este treino é conservador para não piorar, mas não trata uma possível compressão do nervo.</div>
+  <ul class="rules">
+    <li><b>Pare na hora</b> se uma fisgada descer para o braço ou para a perna.</li>
+    <li>Dor que fica no pescoço ou nas costas e alivia em seguida é aceitável.</li>
+    <li>Nunca vá à falha: pare com 1 a 2 repetições sobrando.</li>
+    <li>Movimento controlado, sem tranco. Ombros longe das orelhas, cabeça neutra.</li>
+    <li><b>Procure atendimento logo</b> se tiver perda de força que piora, dormência na região genital ou perda de controle da urina ou das fezes.</li>
+  </ul>
+  <h3>Como ler as cargas</h3>
+  <div class="keys">
+    <div class="key"><b>"Máx" = sua carga de 6 repetições</b>As cargas de trabalho partem dela.</div>
+    <div class="key"><b><span class="tag heavy">PESADO</span> 6–8 reps, ~90%</b>Só em máquinas que não carregam a coluna.</div>
+    <div class="key"><b><span class="tag mod">MODERADO</span> 8–10 reps, 75–80%</b>Nas que carregam a coluna ou o pescoço.</div>
+  </div>
+</section>
+
+<section id="casa">
+  <h2>Mobilidade em casa</h2>
+  <p class="lead">15 a 20 minutos, todo dia ou quase. Toque em "Ver vídeo" para abrir uma demonstração. Nos dias de academia, chin tuck, livro aberto, gato-camelo e McKenzie servem de aquecimento.</p>
+  <div class="progress"><b>Hoje: <span id="pc">0</span>/12</b><div class="bar"><i id="pb"></i></div><button id="reset">zerar</button></div>
+  <h3>Cervical</h3>
+  <div class="grid">
+    <div class="card"><img src="gifs/01_chin_tuck.gif" alt="Chin tuck"><div class="body"><span class="dose">2×10 deitado + 2×10 sentado</span><h4>1. Chin tuck</h4><p>Puxe o queixo para trás como se fizesse "papada", sem inclinar a cabeça. Segure 5 s.</p><a class="vid" href="https://us.physitrack.com/home-exercise-video/chin--tuck" target="_blank" rel="noopener">▶ Ver vídeo</a><a class="vid" href="https://fitwill.app/pt-br/exercise/3149/chin-tuck/" target="_blank" rel="noopener">▶ Explicação em português</a></div></div>
+    <div class="card"><img src="gifs/08_escapulas_parede.gif" alt="Escápulas na parede"><div class="body"><span class="dose">2×10</span><h4>3. Escápulas na parede</h4><p>Costas, cabeça e braços na parede. Comece em "W" e suba até "Y" sem descolar.</p><a class="vid" href="https://fitwill.app/pt-br/exercise/2945/scapular-slide-back-to-wall/" target="_blank" rel="noopener">▶ Explicação em português</a></div></div>
+    <div class="card noimg"><span class="dose">5 cada lado</span><h4>2. Rotação e inclinação do pescoço</h4><p>Lento, só até onde não dói.</p></div>
+  </div>
+  <h3>Torácica (costas altas)</h3>
+  <div class="grid">
+    <div class="card noimg"><span class="dose">8 cada lado</span><h4>4. Livro aberto</h4><p>Deitado de lado, joelhos dobrados e braços à frente. Abra o braço de cima até o outro lado, acompanhando com o olhar.</p><a class="vid" href="https://library.theprehabguys.com/vimeo-video/open-book/" target="_blank" rel="noopener">▶ Ver vídeo</a><a class="vid" href="https://fitwill.app/pt-br/exercise/4601/open-book-stretch/" target="_blank" rel="noopener">▶ Explicação em português</a></div>
+    <div class="card noimg"><span class="dose">10 repetições</span><h4>5. Extensão torácica na cadeira</h4><p>Sentado, mãos atrás da cabeça, incline o tronco para trás por cima do encosto.</p></div>
+  </div>
+  <h3>Lombar e quadril</h3>
+  <div class="grid">
+    <div class="card"><img src="gifs/02_gato_camelo.gif" alt="Gato-camelo"><div class="body"><span class="dose">10 repetições</span><h4>6. Gato-camelo</h4><p>Em quatro apoios, alterne arredondar e arquear a coluna, devagar.</p><a class="vid" href="https://ca.physitrack.com/home-exercise-video/cat-pose" target="_blank" rel="noopener">▶ Ver vídeo</a></div></div>
+    <div class="card"><img src="gifs/06_mckenzie.gif" alt="Extensão McKenzie"><div class="body"><span class="dose">10 repetições</span><h4>7. Extensão em prono (McKenzie)</h4><p>Empurre o tronco com os braços, quadril no chão. Se a dor sai da perna e vem para a lombar, é bom sinal; se desce para a perna, pare.</p><a class="vid" href="https://www.youtube.com/watch?v=L9HZ9U_ZXLc" target="_blank" rel="noopener">▶ Ver vídeo no YouTube</a></div></div>
+    <div class="card"><img src="gifs/05_ponte.gif" alt="Ponte de glúteo"><div class="body"><span class="dose">2×12</span><h4>9. Ponte de glúteo</h4><p>Suba o quadril até alinhar com o tronco e segure 2 s.</p><a class="vid" href="https://fitwill.app/pt-br/exercise/0145/butt-bridge/" target="_blank" rel="noopener">▶ Explicação em português</a></div></div>
+    <div class="card noimg"><span class="dose">30 s cada lado</span><h4>8. Alongamento do flexor do quadril</h4><p>Ajoelhado, um pé à frente, empurre o quadril para frente.</p><a class="vid" href="https://ca.physitrack.com/home-exercise-video/hip-flexor-kneeling-stretch" target="_blank" rel="noopener">▶ Ver vídeo</a></div>
+  </div>
+  <h3>Core</h3>
+  <div class="grid">
+    <div class="card"><img src="gifs/03_bird_dog.gif" alt="Bird-dog"><div class="body"><span class="dose">2×8 cada lado</span><h4>10. Bird-dog</h4><p>Estenda braço e perna opostos sem girar o quadril. Segure 5 s.</p><a class="vid" href="https://www.physitrack.com/exercise-library/how-to-perform-the-bird-dog-exercise" target="_blank" rel="noopener">▶ Ver vídeo</a></div></div>
+    <div class="card"><img src="gifs/04_dead_bug.gif" alt="Dead bug"><div class="body"><span class="dose">2×8 cada lado</span><h4>11. Dead bug</h4><p>Lombar colada no chão, estenda braço e perna opostos devagar.</p><a class="vid" href="https://library.theprehabguys.com/vimeo-video/dead-bug/" target="_blank" rel="noopener">▶ Ver vídeo</a></div></div>
+    <div class="card"><img src="gifs/07_prancha_lateral.gif" alt="Prancha lateral"><div class="body"><span class="dose">3×15–20 s cada lado</span><h4>12. Prancha lateral</h4><p>Apoio no antebraço, corpo em linha reta.</p><a class="vid" href="https://au.physitrack.com/home-exercise-video/half-side-plank" target="_blank" rel="noopener">▶ Ver vídeo (versão com joelhos)</a></div></div>
+  </div>
+</section>
+
+<section id="treino-a">
+  <h2>Treino A — peito, ombro e tríceps</h2>
+  <p class="lead">5 exercícios × 3 séries, descanso de 90 s. Cerca de 30 minutos.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Exercício</th><th>Séries × reps</th><th>Carga</th><th>Como fazer</th></tr>
+    <tr><td>Supino máquina sentado <span class="tag heavy">PESADO</span><br><small>semanas alternadas: supino inclinado 45</small></td><td>3 × 6–8</td><td class="load">~65 kg / ~90% do seu máx no 45<small>máx 70 / informar</small></td><td>Escápulas para trás e para baixo, cabeça no encosto. No 45, a barra desce até a parte alta do peito, sem projetar o queixo</td></tr>
+    <tr><td>Peck deck <span class="tag heavy">PESADO</span><br><small>ou crucifixo máquina, alternando semanas</small></td><td>3 × 6–8</td><td class="load">~36 kg / ~58 kg<small>máx 40 / 65</small></td><td>Os dois trabalham o mesmo músculo, faça só um</td></tr>
+    <tr><td>Desenvolvimento máquina sentado <span class="tag mod">MODERADO</span></td><td>3 × 8–10</td><td class="load">55–60 kg<small>máx 70</small></td><td>Carga acima da cabeça comprime a cervical. Com encosto, pegada não desce abaixo do queixo</td></tr>
+    <tr><td>Tríceps: um por treino, em rodízio</td><td>3 × 6–8<br><small>testa: 8–10</small></td><td class="load">polia ~45 kg · inverso ~36 kg · testa 20–22 kg<small>máx 50 / 40 / 25</small></td><td>Polia e inverso podem ser pesados, sem jogar o corpo. Testa mais leve: carga alta força o cotovelo</td></tr>
+    <tr><td>Face pull</td><td>2 × 12–15</td><td class="load">leve</td><td>Protege a cervical, não pular</td></tr>
+  </table></div>
+  <p class="note">O pullover saiu: com o braço acima da cabeça, a lombar arqueia e o pescoço tensiona.</p>
+  <h3>Como fazer</h3>
+  <div class="grid">
+    <div class="card"><img src="gifs/g01_supino_maquina.gif" alt="Supino máquina"></div>
+    <div class="card"><img src="gifs/g02_peck_deck.gif" alt="Peck deck"></div>
+    <div class="card"><img src="gifs/g03_desenvolvimento.gif" alt="Desenvolvimento"></div>
+    <div class="card"><img src="gifs/g04_triceps_polia.gif" alt="Tríceps na polia"></div>
+    <div class="card"><img src="gifs/g05_face_pull.gif" alt="Face pull"></div>
+  </div>
+</section>
+
+<section id="treino-b">
+  <h2>Treino B — costas e bíceps</h2>
+  <p class="lead">Para o pescoço não travar: ombros longe das orelhas, cabeça na linha do tronco, sem tranco. Sem encolhimento de ombros.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Exercício</th><th>Séries × reps</th><th>Carga</th><th>Como fazer</th></tr>
+    <tr><td>Pulldown articulado <span class="tag heavy">PESADO</span><br><small>semanas alternadas: pulldown máquina</small></td><td>3 × 6–8</td><td class="load">~70 kg / ~58 kg<small>máx 80 / 65</small></td><td>Primeiro abaixe os ombros, depois puxe. Nunca por trás da nuca</td></tr>
+    <tr><td>Remada articulada <span class="tag mod">MODERADO</span></td><td>3 × 8–10</td><td class="load">65–70 kg<small>máx 80</small></td><td>Com peito apoiado, se a máquina tiver. Sem tranco no fim</td></tr>
+    <tr><td>Pórtico máquina <span class="tag mod">MODERADO</span></td><td>3 × 8–10</td><td class="load">~65 kg<small>máx 80</small></td><td>Tronco parado, cabeça na linha do tronco</td></tr>
+    <tr><td>Rosca Scott na máquina <span class="tag mod">MODERADO</span></td><td>3 × 8–10</td><td class="load">30–32 kg<small>máx 40</small></td><td>Dói menos no cotovelo. Se for unilateral, comece pelo esquerdo. Não trave o cotovelo embaixo</td></tr>
+    <tr><td>Rosca martelo <span class="tag mod">MODERADO</span></td><td>2 × 8–10</td><td class="load">16–18 kg<small>máx 20</small></td><td>Reduza se o esquerdo não acompanhar</td></tr>
+  </table></div>
+  <h3>Como fazer</h3>
+  <div class="grid">
+    <div class="card"><img src="gifs/g06_pulldown.gif" alt="Pulldown"></div>
+    <div class="card"><img src="gifs/g07_remada_articulada.gif" alt="Remada articulada"></div>
+    <div class="card"><img src="gifs/g08_rosca.gif" alt="Rosca martelo"></div>
+  </div>
+</section>
+
+<section id="treino-c">
+  <h2>Treino C — pernas e core</h2>
+  <p class="lead">Use o cinto no leg e no hack, mas sem deixar que ele "libere" carga a mais: ele não protege o disco de uma carga que a técnica não segura.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Exercício</th><th>Séries × reps</th><th>Carga</th><th>Como fazer</th></tr>
+    <tr><td>Leg 45 <span class="tag mod">MODERADO</span><br><small>semanas alternadas: leg horizontal unilateral</small></td><td>3 × 8–10</td><td class="load">150–160 kg / 50–55 kg cada perna<small>máx 200 / 66</small></td><td>Desça só até antes da lombar descolar do encosto</td></tr>
+    <tr><td>Hack 45 ou hack horizontal <span class="tag mod">MODERADO</span></td><td>3 × 8–10</td><td class="load">85–90 kg / ~70 kg<small>máx 110 / 90</small></td><td>Um por treino. Costas inteiras apoiadas, controle a profundidade</td></tr>
+    <tr><td>Elevação pélvica com barra <span class="tag mod">MODERADO</span></td><td>3 × 8–10</td><td class="load">~80 kg com barra<small>suba para 85–90 kg se sobrarem 3+ reps</small></td><td>Glúteo forte protege a lombar. Costas altas no banco, queixo para dentro, sem arquear a lombar no topo. Use almofada na barra</td></tr>
+    <tr><td>Extensora + flexora sentado <span class="tag heavy">PESADO</span></td><td>3 × 6–8 cada</td><td class="load">95–100 kg / ~58 kg<small>máx 110 / 65</small></td><td>Alternando. Não carregam a coluna</td></tr>
+    <tr><td>Core: prancha lateral + bird-dog</td><td>2 rodadas</td><td class="load">—</td><td>3 a 4 min no fim</td></tr>
+  </table></div>
+  <h3>Semanas alternadas (no lugar da extensora e flexora)</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Exercício</th><th>Séries × reps</th><th>Carga</th><th>Como fazer</th></tr>
+    <tr><td>Adutora + abdutora</td><td>3 × 8–10 cada</td><td class="load">~120 kg cada<small>máx 140</small></td><td>Costas encostadas, sem jogar o tronco para frente</td></tr>
+    <tr><td>Mesa flexora deitado</td><td>3 × 8–10</td><td class="load">~45 kg<small>máx 55</small></td><td>Só com o quadril colado no banco. Se a lombar arquear, fique na sentada</td></tr>
+    <tr><td>Gêmeos no leg 45</td><td>3 × 15–20</td><td class="load">~70 kg<small>70 × 20</small></td><td>Lombar e quadril colados no encosto, joelhos levemente destravados</td></tr>
+  </table></div>
+  <h3>Como fazer</h3>
+  <div class="grid">
+    <div class="card"><img src="gifs/g09_leg45.gif" alt="Leg press 45"></div>
+    <div class="card"><img src="gifs/g10_hack.gif" alt="Hack"></div>
+    <div class="card"><img src="gifs/g11_hip_thrust.gif" alt="Hip thrust"></div>
+    <div class="card"><img src="gifs/g12_extensora.gif" alt="Cadeira extensora"></div>
+    <div class="card"><img src="gifs/g13_flexora_sentado.gif" alt="Mesa flexora sentado"></div>
+    <div class="card"><img src="gifs/g14_adutora_abdutora.gif" alt="Adutora / abdutora"></div>
+  </div>
+</section>
+
+<section id="semana">
+  <h2>Semana</h2>
+  <p class="lead">4 treinos, de terça a sexta. Pernas (C) uma vez por semana, para não sobrecarregar a lombar.</p>
+  <div class="tablewrap"><table class="week">
+    <tr><th>Dia</th><th>Academia (30 min)</th><th>Casa</th></tr>
+    <tr><td>Segunda</td><td>Descanso</td><td>Mobilidade completa</td></tr>
+    <tr><td>Terça</td><td>Treino A <small>(supino sentado ou 45, peck deck, desenvolvimento, tríceps, face pull)</small></td><td>Mobilidade completa</td></tr>
+    <tr><td>Quarta</td><td>Treino B <small>(pulldown, remada articulada, pórtico, rosca Scott, rosca martelo)</small></td><td>Mobilidade completa</td></tr>
+    <tr><td>Quinta</td><td>Treino C <small>(leg 45, hack, hip thrust, extensora + flexora, core)</small></td><td>Mobilidade completa</td></tr>
+    <tr><td>Sexta</td><td>Treino A ou B <small>(alternando: uma semana A, na outra B)</small></td><td>Mobilidade completa</td></tr>
+    <tr><td>Sábado</td><td>Descanso</td><td>Mobilidade leve (chin tuck, gato-camelo, ponte)</td></tr>
+    <tr><td>Domingo</td><td>Descanso</td><td>Caminhada</td></tr>
+  </table></div>
+  <p class="note">No trabalho: levante a cada 30 a 45 min e faça 5 chin tucks e 5 rotações de pescoço.</p>
+  <p class="note">Depois de 3 a 4 semanas, se a coluna estiver melhor, suba a carga aos poucos nas máquinas que não carregam a coluna. Reavalie com o médico ou fisioterapeuta antes de voltar ao máximo no leg e no hack.</p>
+</section>
+
+</main>
+<button id="timer">⏱ Descanso 90 s</button>
+<footer>Orientação geral, não substitui avaliação médica ou de fisioterapeuta.</footer>
+<script>
+  const ids=["regras","casa","treino-a","treino-b","treino-c","semana"];
+  function show(){
+    const h=(location.hash||"").slice(1);
+    const cur=ids.includes(h)?h:"regras";
+    ids.forEach(i=>document.getElementById(i).classList.toggle("on",i===cur));
+    document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur));
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",show); show();
+</script>
+
+<script>
+(function(){
+  const today=new Date().toISOString().slice(0,10);
+  let store={};
+  try{store=JSON.parse(localStorage.getItem("treino-"+today)||"{}")}catch(e){}
+  const save=()=>{try{localStorage.setItem("treino-"+today,JSON.stringify(store))}catch(e){}};
+  // mobility checklist
+  const cards=[...document.querySelectorAll("#casa .card")];
+  function upd(){const n=cards.filter(c=>c.classList.contains("done")).length;
+    document.getElementById("pc").textContent=n;document.getElementById("pb").style.width=(n/cards.length*100)+"%";}
+  cards.forEach((c,i)=>{
+    const host=c.querySelector(".body")||c;
+    const b=document.createElement("span");b.className="chk";b.textContent="✓ Feito";host.appendChild(b);
+    if(store["m"+i])c.classList.add("done");
+    b.addEventListener("click",()=>{c.classList.toggle("done");store["m"+i]=c.classList.contains("done");save();upd();});
+  });
+  document.getElementById("reset").addEventListener("click",()=>{cards.forEach((c,i)=>{c.classList.remove("done");store["m"+i]=false});save();upd();});
+  upd();
+  // set boxes in gym tables
+  document.querySelectorAll("#treino-a table, #treino-b table, #treino-c table").forEach((t,ti)=>{
+    [...t.rows].forEach((r,ri)=>{
+      if(ri===0)return;
+      const cell=r.cells[1];const m=cell.textContent.match(/^(\d)\s*×/)||cell.textContent.match(/^(\d)\s*rodadas/);
+      if(!m)return;
+      const wrap=document.createElement("div");
+      for(let k=0;k<+m[1];k++){
+        const id="s"+ti+"-"+ri+"-"+k;const box=document.createElement("span");box.className="setbox"+(store[id]?" on":"");box.title="Série "+(k+1);
+        box.addEventListener("click",()=>{box.classList.toggle("on");store[id]=box.classList.contains("on");save();if(store[id])startTimer();});
+        wrap.appendChild(box);
+      }
+      cell.appendChild(wrap);
+    });
+  });
+  // rest timer
+  const tb=document.getElementById("timer");let iv=null;
+  function startTimer(){
+    clearInterval(iv);let left=90;tb.classList.add("run");
+    const tick=()=>{tb.textContent="⏱ "+left+" s";if(left--<=0){clearInterval(iv);tb.classList.remove("run");tb.textContent="✅ Próxima série!";
+      try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}
+      setTimeout(()=>{if(!tb.classList.contains("run"))tb.textContent="⏱ Descanso 90 s"},4000);}};
+    tick();iv=setInterval(tick,1000);
+  }
+  tb.addEventListener("click",()=>{if(tb.classList.contains("run")){clearInterval(iv);tb.classList.remove("run");tb.textContent="⏱ Descanso 90 s";}else startTimer();});
+  function showTimer(){const h=location.hash.slice(1);tb.classList.toggle("show",h.startsWith("treino-"));}
+  window.addEventListener("hashchange",showTimer);showTimer();
+})();
+</script>
+</body>
+</html>
