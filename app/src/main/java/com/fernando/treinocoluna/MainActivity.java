@@ -26,6 +26,8 @@ public class MainActivity extends Activity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);   // guarda o que voce marca como feito
         s.setAllowFileAccess(true);
+        s.setCacheMode(WebSettings.LOAD_NO_CACHE); // sempre carrega o treino novo
+        webView.clearCache(true);
 
         webView.setWebViewClient(new WebViewClient() {
             @Override

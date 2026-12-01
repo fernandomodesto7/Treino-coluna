@@ -10,11 +10,23 @@ android {
         applicationId "com.fernando.treinocoluna"
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName "1.0"
+        versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger())
+        versionName "1.${System.getenv("GITHUB_RUN_NUMBER") ?: "0"}"
+    }
+
+    signingConfigs {
+        debug {
+            storeFile file("treino.keystore")
+            storePassword "treino123"
+            keyAlias "treino"
+            keyPassword "treino123"
+        }
     }
 
     buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
         release {
             minifyEnabled false
         }
